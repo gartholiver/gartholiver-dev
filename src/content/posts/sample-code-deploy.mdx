@@ -1,0 +1,41 @@
+---
+type: code
+title: Deploying an Astro site to Netlify in five minutes
+date: 2026-11-25
+description: A static Astro build, one config file and a git push. Here is the whole setup.
+tags: [astro, netlify]
+---
+
+Static sites are the easiest thing on the web to host. This walk-through goes from an empty folder to a live site using `npm`, one `netlify.toml` and a push to GitHub.
+
+## Create the project
+
+```sh
+$ npm create astro@latest my-site -- --template minimal
+$ cd my-site
+$ npm run build
+  11 page(s) built in 1.31s
+```
+
+<SideNote>A *static* site is just a folder of finished HTML files. There is no server working out each page when someone visits, which is why it is cheap and fast to host.</SideNote>
+
+## Keep settings in one place
+
+```ts title="src/config.ts"
+export const SITE_TITLE = 'my site';
+export const SITE_URL = 'https://example.com';
+// Flip this when the newsletter is ready
+export const SUBSCRIBE_ENABLED = false;
+```
+
+Import these wherever you need them, for example `SITE_URL` in `astro.config.mjs`.
+
+## Ship it
+
+```toml title="netlify.toml"
+[build]
+  command = "npm run build"
+  publish = "dist"
+```
+
+Push to GitHub, connect the repo in Netlify, and every push to `main` deploys.

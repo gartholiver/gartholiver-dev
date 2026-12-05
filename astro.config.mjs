@@ -1,11 +1,13 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
+import mdx from '@astrojs/mdx';
 import { SITE_URL } from './src/config.ts';
 
 export default defineConfig({
   site: SITE_URL,
   // Astro 7 defaults to 'jsx' whitespace rules; keep HTML whitespace semantics.
   compressHTML: true,
+  integrations: [mdx()],
   fonts: [
     {
       provider: fontProviders.fontsource(),
