@@ -10,3 +10,12 @@
 .prose hr { border: 0; border-top: var(--line); margin: 48px 0; }
 .prose img { border-radius: var(--r-box); }
 .prose > :first-child { margin-top: 0; }
+
+/* Video modal (src/scripts/video-modal.ts) */
+.video-modal { width: min(960px, calc(100vw - 2 * var(--gutter))); padding: 0; border: var(--line); border-radius: var(--r-box); background: var(--ink); overflow: visible; }
+.video-modal::backdrop { background: rgb(26 26 46 / 0.8); }
+.video-modal__frame { aspect-ratio: 16 / 9; border-radius: calc(var(--r-box) - 2px); overflow: hidden; }
+.video-modal__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.video-modal__close { position: absolute; top: -44px; right: 0; width: 36px; height: 36px; border: var(--line); border-radius: var(--r-pill); background: var(--bg); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+.video-modal__close:hover { background: var(--sea); }
+.video-modal__close:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
