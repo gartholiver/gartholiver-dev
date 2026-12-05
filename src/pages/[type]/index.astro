@@ -1,0 +1,24 @@
+---
+import type { GetStaticPaths } from 'astro';
+import FeedLayout from '../../layouts/FeedLayout.astro';
+import { LIST_HEADINGS, POSTS_PER_PAGE } from '../../config';
+import type { PostType } from '../../lib/post-schema';
+import { getPublishedPosts } from '../../lib/posts';
+import { TYPE_LIST, TYPE_SEGMENTS, feedBase, pageCount, pageHref } from '../../lib/post-utils';
+
+export const getStaticPaths = (() =>
+  TYPE_LIST.map((type) => ({ params: { type: TYPE_SEGMENTS[type] }, props: { type } }))) satisfies GetStaticPaths;
+
+const { type } = Astro.props as { type: PostType };
+const posts = await getPublishedPosts(type);
+const { title, sub } = LIST_HEADINGS[type];
+const nextHref = pageCount(posts.length, POSTS_PER_PAGE) > 1 ? pageHref(feedBase(type), 2) : null;
+---
+<FeedLayout
+  pageTitle={title}
+  heading={{ kind: 'list', title, sub }}
+  active={type}
+  isFirstPage
+  posts={posts.slice(0, POSTS_PER_PAGE)}
+  nextHref={nextHref}
+/>

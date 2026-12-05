@@ -1,0 +1,23 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import FeedLayout from '../../layouts/FeedLayout.astro';
+import { POSTS_PER_PAGE } from '../../config';
+import { getPublishedPosts, type Post } from '../../lib/posts';
+import { pageHref, splitFeatured } from '../../lib/post-utils';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const { stream } = splitFeatured(await getPublishedPosts());
+  return paginate(stream, { pageSize: POSTS_PER_PAGE }).filter((p) => p.props.page.currentPage !== 1);
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props as { page: Page<Post> };
+const nextHref = page.currentPage < page.lastPage ? pageHref('/', page.currentPage + 1) : null;
+---
+<FeedLayout
+  pageTitle={`Everything, page ${page.currentPage}`}
+  heading={{ kind: 'list', title: 'Everything', sub: `Page ${page.currentPage} of ${page.lastPage}` }}
+  active="all"
+  isFirstPage={false}
+  posts={page.data}
+  nextHref={nextHref}
+/>
