@@ -2,6 +2,7 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import expressiveCode from 'astro-expressive-code';
 import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
 import { SITE_URL } from './src/config.ts';
 import { pluginShellPrompt } from './src/lib/expressive-code/shell-prompt-plugin.mjs';
 
@@ -83,7 +84,7 @@ export default defineConfig({
   // Astro 7 defaults to 'jsx' whitespace rules; keep HTML whitespace semantics.
   compressHTML: true,
   // Expressive Code MUST come before mdx.
-  integrations: [expressiveCode(EC_OPTIONS), mdx()],
+  integrations: [expressiveCode(EC_OPTIONS), mdx(), sitemap({ filter: (page) => !page.includes('/404') })],
   fonts: [
     {
       provider: fontProviders.fontsource(),

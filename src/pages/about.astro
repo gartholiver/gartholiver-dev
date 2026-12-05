@@ -1,0 +1,8 @@
+---
+import PostLayout from '../layouts/PostLayout.astro';
+import { SITE_DESCRIPTION } from '../config';
+---
+<PostLayout title="About" metaDescription={SITE_DESCRIPTION} ogType="website">
+  <p>[YOUR BIO]</p>
+  <p>This site is where I publish essays, short notes and technical write-ups. You can follow along with the <a href="/rss.xml">RSS feed</a>.</p>
+</PostLayout>
