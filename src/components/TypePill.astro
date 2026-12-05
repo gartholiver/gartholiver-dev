@@ -1,0 +1,16 @@
+---
+import type { PostType } from '../lib/post-schema';
+import { TYPE_LABELS } from '../lib/post-utils';
+
+interface Props {
+  type: PostType;
+}
+const { type } = Astro.props;
+---
+<span class={`pill pill--${type}`}>{TYPE_LABELS[type]}</span>
+<style>
+  .pill { display: inline-flex; align-items: center; padding: 4px 12px; border: var(--line); border-radius: var(--r-pill); font-size: 13px; font-weight: 600; line-height: 1.2; }
+  .pill--essay { background: var(--sea); color: var(--ink); }
+  .pill--note { background: var(--purple); color: var(--bg); }
+  .pill--code { background: var(--ink); color: var(--bg); }
+</style>
