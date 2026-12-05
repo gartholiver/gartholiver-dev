@@ -1,0 +1,35 @@
+---
+interface Props {
+  variant?: 'site' | 'post';
+}
+import { SUBSCRIBE_ENABLED } from '../config';
+
+const { variant = 'site' } = Astro.props;
+const path = Astro.url.pathname;
+const isFeed = /^\/($|page\/|essays(\/|$)|notes(\/|$)|code(\/|$))/.test(path);
+const items = [
+  { label: 'Everything', href: '/', active: isFeed, current: path === '/' },
+  { label: 'About', href: '/about/', active: path === '/about/', current: path === '/about/' },
+  { label: 'Subscribe', href: SUBSCRIBE_ENABLED ? '/#subscribe' : '/rss.xml', active: false, current: false },
+  { label: 'RSS', href: '/rss.xml', active: false, current: false },
+];
+---
+<header class="site-header container">
+  <a class="logo" href="/"><span class="logo__dot" aria-hidden="true"></span>garth oliver</a>
+  {variant === 'post'
+    ? <a class="back" href="/"><span aria-hidden="true">←</span> Everything</a>
+    : <nav aria-label="Main">
+        <ul class="nav">
+          {items.map((i) => <li><a href={i.href} class:list={['nav__link', { 'is-active': i.active }]} aria-current={i.current ? 'page' : undefined}>{i.label}</a></li>)}
+        </ul>
+      </nav>}
+</header>
+<style>
+  .site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 28px; padding-bottom: 28px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; min-height: 44px; }
+  .logo__dot { width: 14px; height: 14px; border-radius: 50%; background: var(--sea); border: 2px solid var(--ink); flex: none; }
+  .nav { display: flex; flex-wrap: wrap; gap: 0 24px; list-style: none; padding: 0; margin: 0; }
+  .nav__link, .back { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: var(--muted); text-decoration: none; }
+  .nav__link.is-active { color: var(--ink); }
+  .nav__link:hover, .back:hover, .logo:hover { color: var(--purple); }
+</style>
