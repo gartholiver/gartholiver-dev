@@ -6,6 +6,8 @@ import Hero from '../components/Hero.astro';
 import ListHeading from '../components/ListHeading.astro';
 import FilterNav from '../components/FilterNav.astro';
 import Feed from '../components/Feed.astro';
+import SubscribeBand from '../components/SubscribeBand.astro';
+import { SUBSCRIBE_ENABLED } from '../config';
 import type { Post } from '../lib/posts';
 import type { FilterKey } from '../lib/post-utils';
 
@@ -26,6 +28,7 @@ const { pageTitle, heading, active, isFirstPage, posts, featured, nextHref } = A
     {heading.kind === 'hero' ? <Hero /> : <ListHeading title={heading.title} sub={heading.sub} />}
     <FilterNav active={active} isFirstPage={isFirstPage} />
     <Feed posts={posts} featured={featured} nextHref={nextHref} />
+    {SUBSCRIBE_ENABLED && <SubscribeBand />}
   </main>
   <Footer />
 </BaseLayout>

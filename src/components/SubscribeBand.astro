@@ -1,0 +1,31 @@
+---
+import { SUBSCRIBE_FORM_ACTION } from '../config';
+
+if (!SUBSCRIBE_FORM_ACTION) {
+  throw new Error('SUBSCRIBE_ENABLED is true but SUBSCRIBE_FORM_ACTION is empty. Set the Buttondown URL in src/config.ts.');
+}
+---
+<!-- TODO(buttondown): confirm form action + hidden fields against Buttondown's embed docs before enabling. -->
+<section id="subscribe" class="band" aria-labelledby="subscribe-heading">
+  <div class="band__text">
+    <h2 id="subscribe-heading">Get new posts by email</h2>
+    <p>[SUBSCRIBE COPY: how often emails go out]</p>
+  </div>
+  <form class="band__form" action={SUBSCRIBE_FORM_ACTION} method="post">
+    <label class="sr-only" for="subscribe-email">Email address</label>
+    <input id="subscribe-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+<style>
+  .band { margin-top: 88px; padding: 40px; border-radius: var(--r-card); background: var(--ink); color: var(--bg);
+          display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .band h2 { font-size: 28px; font-weight: 600; letter-spacing: -0.015em; }
+  .band p { margin-top: 8px; color: var(--on-dark-muted); }
+  .band__form { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 320px; max-width: 460px; }
+  .band input { flex: 1 1 220px; min-width: 0; min-height: 46px; padding: 0 20px; border: 0; border-radius: var(--r-pill);
+                font: 16px var(--font-sans); color: var(--ink); background: var(--bg); }
+  .band button { min-height: 46px; padding: 0 22px; border: 0; border-radius: var(--r-pill); background: var(--sea);
+                 color: var(--ink); font: 600 16px var(--font-sans); cursor: pointer; }
+  .band :focus-visible { outline-color: var(--sea); }
+</style>
