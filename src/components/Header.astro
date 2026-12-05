@@ -17,7 +17,7 @@ const items = [
 <header class="site-header container">
   <a class="logo" href="/"><span class="logo__dot" aria-hidden="true"></span>garth oliver</a>
   {variant === 'post'
-    ? <a class="back" href="/"><span aria-hidden="true">←</span> Everything</a>
+    ? <a class="back" href="/"><span class="back__arrow" aria-hidden="true">←</span>Everything</a>
     : <nav aria-label="Main">
         <ul class="nav">
           {items.map((i) => <li><a href={i.href} class:list={['nav__link', { 'is-active': i.active }]} aria-current={i.current ? 'page' : undefined}>{i.label}</a></li>)}
@@ -31,5 +31,6 @@ const items = [
   .nav { display: flex; flex-wrap: wrap; gap: 0 24px; list-style: none; padding: 0; margin: 0; }
   .nav__link, .back { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: var(--muted); text-decoration: none; }
   .nav__link.is-active { color: var(--ink); }
+  .back__arrow { margin-right: 0.35em; }
   .nav__link:hover, .back:hover, .logo:hover { color: var(--purple); }
 </style>
