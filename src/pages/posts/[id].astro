@@ -1,0 +1,51 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import PostLayout from '../../layouts/PostLayout.astro';
+import ReadNext from '../../components/ReadNext.astro';
+import SideNote from '../../components/SideNote.astro';
+import TypePill from '../../components/TypePill.astro';
+import { getPublishedPosts, postExcerpt, postReadingTime, postTitle, type Post } from '../../lib/posts';
+import { formatDate, isoDate, pickReadNext } from '../../lib/post-utils';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post, readNext: pickReadNext(posts, post.id) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post, readNext } = Astro.props as { post: Post; readNext: Post | undefined };
+const { Content } = await render(post);
+const { type, date, description, tags } = post.data;
+const title = postTitle(post);
+const hideTitle = type === 'note' && !post.data.title?.trim();
+const minutes = postReadingTime(post);
+---
+<PostLayout
+  title={title}
+  hideTitle={hideTitle}
+  description={description}
+  metaDescription={postExcerpt(post)}
+  ogType="article"
+  publishedTime={date}
+>
+  <div slot="meta" class="post__meta">
+    <TypePill type={type} />
+    <span><time datetime={isoDate(date)}>{formatDate(date)}</time>{minutes !== null && ` · ${minutes} min read`}</span>
+  </div>
+  <Content components={{ SideNote }} />
+  {tags.length > 0 && (
+    <footer slot="tags" class="post-tags">
+      <ul class="tags">{tags.map((t) => <li><span class="tag">{t}</span></li>)}</ul>
+    </footer>
+  )}
+  {readNext && <ReadNext slot="after" post={readNext} />}
+</PostLayout>
+<style>
+  .post-tags { margin-top: 56px; padding: 20px 0; border-top: var(--line); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .tag { display: inline-flex; padding: 4px 12px; border: var(--line); border-radius: var(--r-pill); font-size: 13px; font-weight: 600; }
+  .tag:hover { border-color: var(--purple); color: var(--purple); }
+</style>

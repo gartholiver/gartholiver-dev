@@ -1,0 +1,30 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import FeedLayout from '../../../layouts/FeedLayout.astro';
+import { LIST_HEADINGS, POSTS_PER_PAGE } from '../../../config';
+import type { PostType } from '../../../lib/post-schema';
+import { getPublishedPosts, type Post } from '../../../lib/posts';
+import { TYPE_LIST, TYPE_SEGMENTS, feedBase, pageHref } from '../../../lib/post-utils';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const all = await getPublishedPosts();
+  return TYPE_LIST.flatMap((type) =>
+    paginate(
+      all.filter((p) => p.data.type === type),
+      { pageSize: POSTS_PER_PAGE, params: { type: TYPE_SEGMENTS[type] }, props: { type } },
+    ).filter((p) => p.props.page.currentPage !== 1),
+  );
+}) satisfies GetStaticPaths;
+
+const { page, type } = Astro.props as { page: Page<Post>; type: PostType };
+const { title } = LIST_HEADINGS[type];
+const nextHref = page.currentPage < page.lastPage ? pageHref(feedBase(type), page.currentPage + 1) : null;
+---
+<FeedLayout
+  pageTitle={`${title}, page ${page.currentPage}`}
+  heading={{ kind: 'list', title, sub: `Page ${page.currentPage} of ${page.lastPage}` }}
+  active={type}
+  isFirstPage={false}
+  posts={page.data}
+  nextHref={nextHref}
+/>

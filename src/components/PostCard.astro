@@ -1,0 +1,66 @@
+---
+import { render } from 'astro:content';
+import SideNote from './SideNote.astro';
+import TypePill from './TypePill.astro';
+import type { Post } from '../lib/posts';
+import { postReadingTime, postTitle, postUrl } from '../lib/posts';
+import { firstCodeLine, formatDate, isLongNote, isoDate } from '../lib/post-utils';
+
+interface Props {
+  post: Post;
+  featured?: boolean;
+}
+const { post, featured = false } = Astro.props;
+const { type, date, description } = post.data;
+const body = post.body ?? '';
+const url = postUrl(post);
+const title = postTitle(post);
+const minutes = postReadingTime(post);
+const { Content } = type === 'note' ? await render(post) : { Content: null };
+const clamped = type === 'note' && isLongNote(body);
+const preview = type === 'code' ? firstCodeLine(body) : null;
+---
+<article class:list={['card', `card--${type}`, { 'card--featured': featured }]} data-type={type} data-post-id={post.id}>
+  <div class="card__meta">
+    <TypePill type={type} />
+    {type === 'note'
+      ? <a class="card__link card__date" href={url}><time datetime={isoDate(date)}>{formatDate(date)}</time><span class="sr-only">: {title}</span></a>
+      : <span class="card__date"><time datetime={isoDate(date)}>{formatDate(date)}</time> · {minutes} min read</span>}
+  </div>
+  {type !== 'note' && <h2 class="card__title"><a class="card__link" href={url}>{title}</a></h2>}
+  {type !== 'note' && description && <p class="card__dek">{description}</p>}
+  {preview && <pre class="card__code"><code>{preview.line.startsWith('$ ') ? <><span class="card__prompt">$</span>{preview.line.slice(1)}</> : preview.line}</code></pre>}
+  {Content && <div class:list={['card__note', { 'is-clamped': clamped }]}><Content components={{ SideNote }} /></div>}
+  {clamped && <a class="card__more" href={url}>Read the note →</a>}
+</article>
+<style>
+  .card { position: relative; flex: 1 1 420px; min-width: 0; padding: 28px; border: var(--line); border-radius: var(--r-card); background: var(--bg); }
+  .card--essay { background: var(--sea-tint); }
+  .card--note { flex-basis: 320px; background: var(--purple-tint); }
+  .card--featured { flex-basis: 100%; padding: 36px; }
+  .card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .card__date { color: var(--muted); text-decoration: none; }
+  .card__title { margin-top: 16px; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; }
+  .card--featured .card__title { font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; max-width: 22ch; }
+  .card__link { color: var(--ink); text-decoration: none; }
+  .card__link::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-card); }
+  .card:hover .card__title .card__link { color: var(--purple); }
+  .card__link:focus-visible { outline: none; }
+  .card__link:focus-visible::after { outline: 2px solid var(--purple); outline-offset: 2px; }
+  .card__dek { margin-top: 10px; font-size: 17px; line-height: 1.6; color: var(--body-soft); max-width: 60ch; }
+  .card__code { margin: 16px 0 0; padding: 14px 16px; background: var(--code-bg); color: var(--code-fg); border-radius: var(--r-code);
+                font: 13px/1.5 var(--font-mono); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+  .card__prompt { color: var(--code-dim); }
+  .card__note { margin-top: 16px; font-size: 19px; line-height: 1.5; }
+  .card__note :global(p) { margin: 0 0 12px; }
+  .card__note :global(p:last-child) { margin-bottom: 0; }
+  .card__note :global(a), .card__more { position: relative; z-index: 1; color: var(--purple); text-decoration: underline; text-underline-offset: 3px; }
+  .card__note :global(a:hover), .card__more:hover { color: var(--ink); }
+  .card__note.is-clamped { max-height: calc(19px * 1.5 * 6); overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+  .card__more { display: inline-block; margin-top: 12px; font-size: 15px; font-weight: 600; }
+  @media (prefers-reduced-motion: no-preference) {
+    .card { transition: transform 0.15s ease; }
+    .card:hover { transform: translateY(-2px); }
+  }
+</style>

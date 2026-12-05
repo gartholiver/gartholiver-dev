@@ -1,0 +1,34 @@
+:root {
+  /* color */
+  --bg: #ffffff;
+  --ink: #1a1a2e;          /* text, outlines, code bg, dark band */
+  --muted: #55566a;        /* meta text, secondary nav */
+  --body-soft: #3d3e52;    /* card dek text */
+  --sea: #5ad1c4;          /* PRIMARY accent (green) */
+  --sea-tint: #e4f8f5;     /* essay cards, featured, side notes */
+  --purple: #7c3aed;       /* SECONDARY accent: notes, links, hover */
+  --purple-tint: #f3edff;  /* note cards */
+  --code-bg: #1a1a2e;
+  --code-fg: #e4e4e7;
+  --code-dim: #a1a1aa;     /* prompt `$`, comments */
+  --code-ok: #86efac;      /* success glyphs */
+  --chrome: #f4f4f5;       /* code header bar, inline code bg */
+  --chrome-line: #e4e4e7;  /* inline code border */
+  --on-dark-muted: #d4d4d8;
+
+  /* type — Astro Fonts API exposes --font-outfit / --font-jetbrains-mono (with metric fallbacks) */
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* shape */
+  --line: 1.5px solid var(--ink);
+  --r-card: 16px;
+  --r-box: 12px;     /* code figure, side note */
+  --r-code: 10px;    /* code preview inside a feed card */
+  --r-pill: 999px;
+
+  /* layout */
+  --wrap: 1080px;    /* site container */
+  --measure: 720px;  /* article column */
+  --gutter: 28px;
+}

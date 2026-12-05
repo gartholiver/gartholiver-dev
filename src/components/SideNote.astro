@@ -1,0 +1,13 @@
+---
+interface Props {
+  label?: string;
+}
+const { label = 'Side note' } = Astro.props;
+---
+<aside class="side-note"><strong class="side-note__label">{label}:</strong> <slot /></aside>
+<style>
+  .side-note { margin: 0 0 32px; padding: 20px 24px; background: var(--sea-tint); border: var(--line); border-radius: var(--r-box); font-size: 16px; line-height: 1.6; }
+  .side-note :global(p) { margin: 0 0 12px; }
+  .side-note :global(p:first-of-type) { display: inline; }
+  .side-note :global(p:last-child) { margin-bottom: 0; }
+</style>

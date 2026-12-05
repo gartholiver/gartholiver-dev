@@ -1,0 +1,15 @@
+:root .prose .expressive-code { margin: 0 0 32px; }
+:root .expressive-code figcaption.header { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 48px; padding: 8px 8px 8px 16px; background: var(--chrome); border-bottom: var(--line);
+  font: 13px/1.4 var(--font-mono); color: var(--ink); }
+:root .expressive-code .frame.is-terminal figcaption.header::before { display: none; }   /* hide dots */
+:root .expressive-code .frame.is-terminal figcaption.header .title { text-align: left; flex: 1; }
+:root .expressive-code figcaption.header .title { padding: 0; background: transparent; border: 0; }
+:root .expressive-code figcaption.header .title::after { display: none; } /* tab indicator, if any */
+:root .expressive-code .copy-btn { position: relative; flex: none; min-height: 32px; padding: 0 12px; border: var(--line); border-radius: var(--r-pill);
+  background: var(--bg); color: var(--ink); font: 600 12px/1 var(--font-sans); cursor: pointer; }
+:root .expressive-code .copy-btn::before { content: ''; position: absolute; inset: -6px -4px; }  /* 44px hit area */
+:root .expressive-code .copy-btn:hover { color: var(--purple); border-color: var(--purple); }
+:root .expressive-code .copy-btn:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+.code-header-injected { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px;
+  background: var(--chrome); border-bottom: var(--line); font: 13px/1.4 var(--font-mono); }
