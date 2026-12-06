@@ -15,11 +15,10 @@ const isEmpty = !featured && posts.length === 0;
   {posts.map((p) => <PostCard post={p} />)}
   {isEmpty && <p class="feed__empty">Nothing here yet.</p>}
 </section>
-{nextHref && <nav class="pager" aria-label="Pagination"><a class="pager__link" href={nextHref}>Load older posts</a></nav>}
+{nextHref && <nav class="pager" aria-label="Pagination"><a class="pager__link lift" href={nextHref}>Load older posts</a></nav>}
 <style>
   .feed { display: flex; flex-wrap: wrap; gap: 20px; }
   .feed__empty { font-size: 18px; color: var(--muted); }
   .pager { margin-top: 40px; display: flex; justify-content: center; }
   .pager__link { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 22px; border: var(--line); border-radius: var(--r-pill); font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: none; background: var(--bg); }
-  .pager__link:hover { color: var(--purple); }
 </style>

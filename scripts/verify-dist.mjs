@@ -90,7 +90,7 @@ const allTextFiles = walk(DIST).filter((f) => /\.(html|css|js|xml|txt)$/.test(f)
 // ---- V0 --------------------------------------------------------------------
 check('V0', (p) => {
   const required = [
-    'index.html', 'essays/index.html', 'notes/index.html', 'code/index.html', 'about/index.html',
+    'index.html', 'essays/index.html', 'notes/index.html', 'code/index.html',
     '404.html', 'rss.xml', 'sitemap-index.xml', 'sitemap-0.xml', 'og-default.png', 'robots.txt',
     ...published.map((x) => `posts/${x.id}/index.html`),
   ];

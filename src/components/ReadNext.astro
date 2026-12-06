@@ -7,9 +7,9 @@ interface Props {
 }
 const { post } = Astro.props;
 ---
-<a class={`read-next read-next--${post.data.type}`} href={postUrl(post)}>
+<a class={`read-next lift lift--card read-next--${post.data.type}`} href={postUrl(post)}>
   <span class="read-next__label">Read next</span>
-  <span class="read-next__title">{postTitle(post)}</span>
+  <span class="read-next__title lift__title">{postTitle(post)}</span>
 </a>
 <style>
   .read-next { display: block; margin-top: 40px; padding: 28px; border: var(--line); border-radius: var(--r-card); color: var(--ink); text-decoration: none; background: var(--bg); }
@@ -17,6 +17,4 @@ const { post } = Astro.props;
   .read-next--note { background: var(--purple-tint); }
   .read-next__label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
   .read-next__title { display: block; margin-top: 8px; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; }
-  .read-next:hover .read-next__title { color: var(--purple); }
-  @media (prefers-reduced-motion: no-preference) { .read-next { transition: transform .15s ease; } .read-next:hover { transform: translateY(-2px); } }
 </style>

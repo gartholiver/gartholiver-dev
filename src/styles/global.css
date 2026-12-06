@@ -16,7 +16,20 @@ a { color: inherit; }
                    border: 1px solid var(--chrome-line); border-radius: 6px; padding: 1px 6px; }
 mark { background: var(--sea); color: inherit; padding: 0 8px; border-radius: 6px;
        -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* Lift: on hover/focus the element rises off a same-size, same-radius plate that stays put.
+   The shadow offset equals the lift, so the plate sits exactly where the element was.
+   One colour, --lift-color, drives the hover text, the 1.5px border and the plate, so all three match;
+   components override only --lift-color. Cards add .lift--card: the container text stays put and only
+   the .lift__title inside takes the colour. (.lift.lift outranks components' scoped base color/border.) */
+.lift { transition: transform 0.15s ease, box-shadow 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.lift__title { transition: color 0.15s ease; }
+.lift.lift:is(:hover, :focus-visible, :has(:focus-visible)) {
+  transform: translateY(calc(-1 * var(--lift-y))); box-shadow: 0 var(--lift-y) 0 0 var(--lift-plate, var(--lift-color));
+  border-color: var(--lift-color); }
+.lift.lift:not(.lift--card):is(:hover, :focus-visible, :has(:focus-visible)),
+.lift.lift--card:is(:hover, :focus-visible, :has(:focus-visible)) .lift__title { color: var(--lift-color); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .lift.lift:is(:hover, :focus-visible, :has(:focus-visible)) { transform: none; }  /* static plate + colour only */
 }

@@ -4,6 +4,17 @@
 </section>
 <style>
   .hero { padding: 72px 0 56px; max-width: 820px; }
-  h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 600; }
+  h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 600; isolation: isolate; }
+  /* Paint the highlight behind every line of h1 text so it can't cover descenders above */
+  h1 mark { position: relative; z-index: -1; background: transparent; }
+  /* Highlight lives on a pseudo-element so it can reveal left-to-right on load while the word stays put.
+     clip-path (not scaleX) keeps the rounded corners intact mid-animation. */
+  h1 mark::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--sea); border-radius: inherit;
+    animation: hero-mark-reveal 600ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both; }
+  @keyframes hero-mark-reveal {
+    from { clip-path: inset(0 100% 0 0 round 6px); }
+    to { clip-path: inset(0 0 0 0 round 6px); }
+  }
+  @media (prefers-reduced-motion: reduce) { h1 mark::before { animation: none; } }
   .hero__sub { margin-top: 20px; font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 56ch; }
 </style>

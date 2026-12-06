@@ -21,14 +21,14 @@ const { Content } = type === 'note' ? await render(post) : { Content: null };
 const clamped = type === 'note' && isLongNote(body);
 const preview = type === 'code' ? firstCodeLine(body) : null;
 ---
-<article class:list={['card', `card--${type}`, { 'card--featured': featured }]} data-type={type} data-post-id={post.id}>
+<article class:list={['card', 'lift', 'lift--card', `card--${type}`, { 'card--featured': featured }]} data-type={type} data-post-id={post.id}>
   <div class="card__meta">
     <TypePill type={type} />
     {type === 'note'
       ? <a class="card__link card__date" href={url}><time datetime={isoDate(date)}>{formatDate(date)}</time><span class="sr-only">: {title}</span></a>
       : <span class="card__date"><time datetime={isoDate(date)}>{formatDate(date)}</time> · {minutes} min read</span>}
   </div>
-  {type !== 'note' && <h2 class="card__title"><a class="card__link" href={url}>{title}</a></h2>}
+  {type !== 'note' && <h2 class="card__title"><a class="card__link lift__title" href={url}>{title}</a></h2>}
   {type !== 'note' && description && <p class="card__dek">{description}</p>}
   {preview && <pre class="card__code"><code>{preview.line.startsWith('$ ') ? <><span class="card__prompt">$</span>{preview.line.slice(1)}</> : preview.line}</code></pre>}
   {Content && <div class:list={['card__note', { 'is-clamped': clamped }]}><Content components={{ SideNote }} /></div>}
@@ -45,7 +45,6 @@ const preview = type === 'code' ? firstCodeLine(body) : null;
   .card--featured .card__title { font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; max-width: 22ch; }
   .card__link { color: var(--ink); text-decoration: none; }
   .card__link::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-card); }
-  .card:hover .card__title .card__link { color: var(--purple); }
   .card__link:focus-visible { outline: none; }
   .card__link:focus-visible::after { outline: 2px solid var(--purple); outline-offset: 2px; }
   .card__dek { margin-top: 10px; font-size: 17px; line-height: 1.6; color: var(--body-soft); max-width: 60ch; }
@@ -61,8 +60,4 @@ const preview = type === 'code' ? firstCodeLine(body) : null;
     -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
   .card__arrow { vertical-align: -3px; margin-left: 0.35em; }
   .card__more { display: inline-block; margin-top: 12px; font-size: 15px; font-weight: 600; }
-  @media (prefers-reduced-motion: no-preference) {
-    .card { transition: transform 0.15s ease; }
-    .card:hover { transform: translateY(-2px); }
-  }
 </style>

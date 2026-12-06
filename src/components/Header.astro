@@ -3,6 +3,7 @@ interface Props {
   variant?: 'site' | 'post';
 }
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import Mail from '@lucide/astro/icons/mail';
 import Rss from '@lucide/astro/icons/rss';
 import { SUBSCRIBE_ENABLED } from '../config';
 
@@ -11,9 +12,9 @@ const path = Astro.url.pathname;
 const isFeed = /^\/($|page\/|essays(\/|$)|notes(\/|$)|code(\/|$))/.test(path);
 const items = [
   { label: 'Everything', href: '/', active: isFeed, current: path === '/' },
-  { label: 'About', href: '/about/', active: path === '/about/', current: path === '/about/' },
   { label: 'Subscribe', href: SUBSCRIBE_ENABLED ? '/#subscribe' : '/rss.xml', active: false, current: false },
-  { label: 'RSS', href: '/rss.xml', active: false, current: false },
+  { label: 'RSS', href: '/rss.xml', active: false, current: false, icon: Rss },
+  { label: 'Email', href: 'mailto:garth@gartholiver.dev', active: false, current: false, icon: Mail, iconOnly: true },
 ];
 ---
 <header class="site-header container">
@@ -22,19 +23,49 @@ const items = [
     ? <a class="back" href="/"><ArrowLeft class="icon back__arrow" size={18} stroke-width={1.5} aria-hidden="true" />Everything</a>
     : <nav aria-label="Main">
         <ul class="nav">
-          {items.map((i) => <li><a href={i.href} class:list={['nav__link', { 'is-active': i.active }]} aria-current={i.current ? 'page' : undefined}>{i.label === 'RSS' && <Rss class="icon nav__icon" size={16} stroke-width={1.5} aria-hidden="true" />}{i.label}</a></li>)}
+          {items.map(({ label, href, active, current, icon: Icon, iconOnly }) => (
+            <li><a href={href} class:list={['nav__link', { 'is-active': active, 'nav__link--icon': iconOnly }]} aria-current={current ? 'page' : undefined} aria-label={iconOnly ? label : undefined} title={iconOnly ? label : undefined}>{Icon && <Icon class:list={['icon', 'nav__icon', { 'nav__icon--solo': iconOnly }]} size={16} stroke-width={1.5} aria-hidden="true" />}{!iconOnly && label}</a></li>
+          ))}
         </ul>
       </nav>}
 </header>
 <style>
   .site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 28px; padding-bottom: 28px; }
   .logo { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; min-height: 44px; }
-  .logo__dot { width: 14px; height: 14px; border-radius: 50%; background: var(--sea); border: 2px solid var(--ink); flex: none; }
+  .logo__dot { width: 14px; height: 14px; border-radius: 50%; background: var(--sea); border: 2px solid var(--ink); position: relative; transform: translateY(-3px); flex: none; }
+  .logo__dot::after { content: ''; position: absolute; top: calc(100% + 5px); left: 50%; width: 10px; height: 4px; border-radius: 50%; background: var(--ink); transform: translateX(-50%); }
+  /* One bounce on reload / fresh arrival (html.logo-bounce is set in BaseLayout's head).
+     The ball rises from its rest at -3px; ::after runs the inverse offset with the same
+     easings so the shadow stays on the ground, shrinking and fading while the ball is up. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.logo-bounce) .logo__dot { animation: logo-bounce 700ms 300ms; }
+    :global(html.logo-bounce) .logo__dot::after { animation: logo-bounce-shadow 700ms 300ms; }
+  }
+  /* Ground = top of the shadow at rest = ball bottom at translateY(0); rest floats 3px above it.
+     Shadow offset is always -(ballY + 3px) so it never moves on screen. */
+  @keyframes logo-bounce {
+    0%   { transform: translateY(-3px); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+    22%  { transform: translateY(-9px); animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+    48%  { transform: translateY(0);    animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+    62%  { transform: translateY(-4px); animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+    76%  { transform: translateY(0);    animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+    100% { transform: translateY(-3px); }
+  }
+  @keyframes logo-bounce-shadow {
+    0%   { transform: translateX(-50%); opacity: 1; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+    22%  { transform: translateX(-50%) translateY(6px) scale(0.7); opacity: 0.55; animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+    48%  { transform: translateX(-50%) translateY(-3px); opacity: 1; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+    62%  { transform: translateX(-50%) translateY(1px) scale(0.85); opacity: 0.8; animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+    76%  { transform: translateX(-50%) translateY(-3px); opacity: 1; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+    100% { transform: translateX(-50%); opacity: 1; }
+  }
   .nav { display: flex; flex-wrap: wrap; gap: 0 24px; list-style: none; padding: 0; margin: 0; }
   .nav__link, .back { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: var(--muted); text-decoration: none; }
   .nav__link.is-active { color: var(--ink); }
   .icon { flex: none; }
   .back__arrow { margin-right: 0.4em; }
   .nav__icon { margin-right: 0.4em; }
+  .nav__icon--solo { margin-right: 0; }
+  .nav__link--icon { min-width: 44px; justify-content: center; margin: 0 -14px; }
   .nav__link:hover, .back:hover, .logo:hover { color: var(--purple); }
 </style>
