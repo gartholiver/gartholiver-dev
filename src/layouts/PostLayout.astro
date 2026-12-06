@@ -30,7 +30,10 @@ const { title, hideTitle = false, description, metaDescription, ogType = 'websit
     <slot name="after" />
   </main>
   <Footer />
-  <script>import '../scripts/copy-code.ts';</script>
+  <script>
+    import '../scripts/copy-code.ts';
+    import '../scripts/video-modal.ts';
+  </script>
 </BaseLayout>
 <style>
   .post-wrap { max-width: var(--measure); margin: 0 auto; padding: 56px var(--gutter) 0; }
