@@ -34,7 +34,7 @@ const items = [
   .logo { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; min-height: 44px; }
   .logo__dot { width: 14px; height: 14px; border-radius: 50%; background: var(--sea); border: 2px solid var(--ink); position: relative; transform: translateY(-3px); flex: none; }
   .logo__dot::after { content: ''; position: absolute; top: calc(100% + 5px); left: 50%; width: 10px; height: 4px; border-radius: 50%; background: var(--ink); transform: translateX(-50%); }
-  /* One bounce on reload / fresh arrival (html.logo-bounce is set in BaseLayout's head).
+  /* A single bounce on reload / fresh arrival (html.logo-bounce is set in BaseLayout's head).
      The ball rises from its rest at -3px; ::after runs the inverse offset with the same
      easings so the shadow stays on the ground, shrinking and fading while the ball is up. */
   @media (prefers-reduced-motion: no-preference) {
@@ -42,21 +42,18 @@ const items = [
     :global(html.logo-bounce) .logo__dot::after { animation: logo-bounce-shadow 700ms 300ms; }
   }
   /* Ground = top of the shadow at rest = ball bottom at translateY(0); rest floats 3px above it.
-     Shadow offset is always -(ballY + 3px) so it never moves on screen. */
+     On each landing the ball sinks 2px past the ground (translateY(2px)) so it overlaps the shadow
+     and visibly connects. Shadow offset is always -(ballY + 3px) so it never moves on screen. */
   @keyframes logo-bounce {
     0%   { transform: translateY(-3px); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
-    22%  { transform: translateY(-9px); animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
-    48%  { transform: translateY(0);    animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
-    62%  { transform: translateY(-4px); animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
-    76%  { transform: translateY(0);    animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+    35%  { transform: translateY(-9px); animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+    72%  { transform: translateY(2px);  animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
     100% { transform: translateY(-3px); }
   }
   @keyframes logo-bounce-shadow {
     0%   { transform: translateX(-50%); opacity: 1; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
-    22%  { transform: translateX(-50%) translateY(6px) scale(0.7); opacity: 0.55; animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
-    48%  { transform: translateX(-50%) translateY(-3px); opacity: 1; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
-    62%  { transform: translateX(-50%) translateY(1px) scale(0.85); opacity: 0.8; animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
-    76%  { transform: translateX(-50%) translateY(-3px); opacity: 1; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+    35%  { transform: translateX(-50%) translateY(6px) scale(0.7); opacity: 0.55; animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+    72%  { transform: translateX(-50%) translateY(-5px); opacity: 1; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
     100% { transform: translateX(-50%); opacity: 1; }
   }
   .nav { display: flex; flex-wrap: wrap; gap: 0 24px; list-style: none; padding: 0; margin: 0; }

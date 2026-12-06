@@ -36,7 +36,11 @@ const preview = type === 'code' ? firstCodeLine(body) : null;
 </article>
 <style>
   .card { position: relative; flex: 1 1 420px; min-width: 0; padding: 28px; border: var(--line); border-radius: var(--r-card); background: var(--bg); }
-  .card--essay { background: var(--sea-tint); }
+  .card--essay { background: var(--sea-tint); --lift-color: var(--sea-deep); }
+  /* Essay previews: heading stays ink on hover; only the border and plate go green. */
+  .lift.lift--card.card--essay:is(:hover, :focus-visible, :has(:focus-visible)) .lift__title { color: var(--ink); }
+  /* Code previews: text and border stay ink on hover; the plate behind is ink too. */
+  .card--code { --lift-color: var(--ink); }
   .card--note { flex-basis: 320px; background: var(--purple-tint); }
   .card--featured { flex-basis: 100%; padding: 36px; }
   .card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; color: var(--muted); }
@@ -58,6 +62,6 @@ const preview = type === 'code' ? firstCodeLine(body) : null;
   .card__note :global(a:hover), .card__more:hover { color: var(--ink); }
   .card__note.is-clamped { max-height: calc(19px * 1.5 * 6); overflow: hidden;
     -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
-  .card__arrow { vertical-align: -3px; margin-left: 0.35em; }
-  .card__more { display: inline-block; margin-top: 12px; font-size: 15px; font-weight: 600; }
+  .card__arrow { flex: none; }
+  .card__more { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; margin-top: 12px; font-size: 15px; font-weight: 600; }
 </style>

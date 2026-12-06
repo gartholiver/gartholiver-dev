@@ -18,7 +18,7 @@ const filters: { key: FilterKey; label: string; href: string }[] = [
   {filters.map((f) => {
     const Icon = TYPE_ICONS[f.key];
     const current = f.key === active;
-    // The current filter is already "pressed" (ink-filled), so it skips the lift affordance.
+    // The current filter is already "pressed" (accent-filled), so it skips the lift affordance.
     return <a class:list={['filter', `filter--${f.key}`, { lift: !current }]} href={f.href} aria-current={current ? (isFirstPage ? 'page' : 'true') : undefined}><Icon class="filter__icon" size={16} stroke-width={1.75} aria-hidden="true" />{f.label}</a>;
   })}
 </nav>
@@ -32,5 +32,6 @@ const filters: { key: FilterKey; label: string; href: string }[] = [
   .filter--essay { --lift-color: var(--sea-deep); }
   .filter--note { --lift-color: var(--purple); }
   .filter--code { --lift-color: var(--ink); }
-  .filter[aria-current] { background: var(--ink); color: var(--bg); }
+  /* Active: fill with the same accent the hover uses, white text. */
+  .filter[aria-current] { background: var(--lift-color); border-color: var(--lift-color); color: var(--bg); }
 </style>

@@ -13,7 +13,11 @@ const { post } = Astro.props;
 </a>
 <style>
   .read-next { display: block; margin-top: 40px; padding: 28px; border: var(--line); border-radius: var(--r-card); color: var(--ink); text-decoration: none; background: var(--bg); }
-  .read-next--essay { background: var(--sea-tint); }
+  .read-next--essay { background: var(--sea-tint); --lift-color: var(--sea-deep); }
+  /* Essay and note cards: title stays ink on hover; only the border and plate take the accent
+     (green / purple), same as the preview cards. */
+  .lift.lift--card:is(.read-next--essay, .read-next--note):is(:hover, :focus-visible, :has(:focus-visible)) .lift__title { color: var(--ink); }
+  .read-next--code { --lift-color: var(--ink); }  /* ink text, border and plate on hover */
   .read-next--note { background: var(--purple-tint); }
   .read-next__label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
   .read-next__title { display: block; margin-top: 8px; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; }
