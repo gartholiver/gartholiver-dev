@@ -18,7 +18,7 @@ function enhance(frame: HTMLElement): void {
 
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = 'copy-btn';
+  button.className = 'copy-btn lift';
   button.setAttribute('aria-label', 'Copy code');
   button.textContent = 'Copy';
 

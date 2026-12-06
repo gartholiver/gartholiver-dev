@@ -16,7 +16,7 @@ As the years passed, I learned about common scaffolding and all the nice out-of-
 
 AI started catching my current company's eye a few years ago. By then, I had developed a passion for writing clean, scalable, and most importantly – reusable – code. So I admittedly wasn't thrilled about the idea that a chatbot was coming to make my passions a thing of the past.
 
-Last year, a Web Dev Simplified video titled ["Now Is The Best Time To Learn To Code"](https://www.youtube.com/watch?v=9xzqqZMXjjg) caught my eye. I'd been writing code for over a decade, but I read the title as "Is Now The Worst Time To Be A Developer?" It's a slightly different title.
+Last year, a Web Dev Simplified video titled ["Now Is The Best Time To Learn To Code"](https://www.youtube.com/watch?v=9xzqqZMXjjg) caught my eye. I'd been writing code for over a decade, but I read the title as *"Is Now The Worst Time To Be A Developer?"* It's a slightly different title.
 
 What was interesting was that the speaker didn't cover the usual topics, like which JavaScript/TypeScript framework I should be using or which new Node.js CMS was on the rise that month. He talked about how he was initially resistant and didn't trust using AI for his work. He went on to talk about how it's here and it works.
 
@@ -28,6 +28,8 @@ I tensed up at that point in the video. He wasn't saying what I wanted to hear. 
 
 The next part is what got me. He kept making the point that AI isn't a replacement for developers – it's a new tool. When Grace Hopper built one of the first compilers in the 1950s, people brushed it off; computers did arithmetic, they didn't write programs. Sound familiar? Major changes are scary.
 
+---
+
 This is starting to feel like a journal entry, so I'll make a confession.
 
 Truth is, I'd already been dabbling for a while, just in a pretty primitive way. I'd bounce between free accounts on ChatGPT, Claude, Gemini, and Copilot, attach whatever files I was working on, and ask for cleanup and refactors. From there, I started using Copilot in VS Code and Cursor to build WordPress plugins and manage theme code. About six months in, I convinced my work to pay for a ChatGPT subscription. Then that video came along and pushed me from dabbling to all in, and I spent the next year or so coding with Codex. I didn't know it, but that was just the tip of the iceberg.
@@ -36,7 +38,9 @@ After that, I made the switch to Claude and got access to all the new, exciting 
 
 If anything, AI needs that structure more than I do. It can't magically make abstract concepts a reality on its own... not yet, at least. It takes an understanding of how context management works. When AI doesn't have the information it needs, it fills in the gaps with assumptions, and that's where you get what's commonly referred to as a "hallucination": AI confidently stating something that just isn't true. The more you teach it, the less it has to assume.
 
-I had a professor say, "You know what happens when you assume? You make an ass out of you (u) and me." It's a corny joke but it feels like it really applies here. Every assumption is a gamble, and you don't want your code built on a coin flip.
+> I had a professor say, "You know what happens when you assume? You make an ass out of you (u) and me."
+
+It's a corny joke but it feels like it really applies here. Every assumption is a gamble, and you don't want your code built on a coin flip.
 
 So why does AI assume so much? It learned from a massive snapshot of the internet, but it knows nothing about *your* project, your preferences, or anything that happened after its training cutoff. Some tools can search the web to fill the gaps, but not everything on the internet is true or up to date. So we can't rely on AI to know all of the answers.
 

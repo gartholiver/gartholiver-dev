@@ -17,13 +17,21 @@ const filters: { key: FilterKey; label: string; href: string }[] = [
 <nav aria-label="Filter posts" class="filters">
   {filters.map((f) => {
     const Icon = TYPE_ICONS[f.key];
-    return <a class="filter" href={f.href} aria-current={f.key === active ? (isFirstPage ? 'page' : 'true') : undefined}><Icon class="filter__icon" size={16} stroke-width={1.75} aria-hidden="true" />{f.label}</a>;
+    const current = f.key === active;
+    // The current filter is already "pressed" (accent-filled), so it skips the lift affordance.
+    return <a class:list={['filter', `filter--${f.key}`, { lift: !current }]} href={f.href} aria-current={current ? (isFirstPage ? 'page' : 'true') : undefined}><Icon class="filter__icon" size={16} stroke-width={1.75} aria-hidden="true" />{f.label}</a>;
   })}
 </nav>
 <style>
   .filters { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 28px; }
   .filter { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px 10px 16px; border: var(--line); border-radius: var(--r-pill); background: var(--bg); color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none; }
   .filter__icon { flex: none; }
-  .filter:hover { color: var(--purple); }
-  .filter[aria-current] { background: var(--ink); color: var(--bg); }
+  .filter { transition: transform .15s ease, box-shadow .15s ease, color .15s ease, border-color .15s ease, background-color .15s ease; }
+  /* Hover/focus keeps the white surface; text, border and plate share one accent (--lift-color). */
+  .filter--all { --lift-color: var(--coral); }
+  .filter--essay { --lift-color: var(--sea-deep); }
+  .filter--note { --lift-color: var(--purple); }
+  .filter--code { --lift-color: var(--ink); }
+  /* Active: fill with the same accent the hover uses, white text. */
+  .filter[aria-current] { background: var(--lift-color); border-color: var(--lift-color); color: var(--bg); }
 </style>

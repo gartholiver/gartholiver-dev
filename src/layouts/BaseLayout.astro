@@ -22,6 +22,18 @@ const ogImage = new URL('/og-default.png', SITE_URL).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Logo bounce on reload or arrival from outside the site. Runs once per document;
+        ClientRouter navigations swap <html> attributes, which drops the class. */}
+    <script is:inline>
+      (function () {
+        var nav = performance.getEntriesByType('navigation')[0];
+        var ref = document.referrer, same = false;
+        try { same = !!ref && new URL(ref).origin === location.origin; } catch (e) {}
+        if ((nav && nav.type === 'reload') || !same) {
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('logo-bounce');
+        }
+      })();
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />

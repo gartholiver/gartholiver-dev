@@ -83,6 +83,6 @@ In `.mdx` files only, use `<SideNote>` with no import:
 ## Before launch
 
 - Delete `src/content/posts/sample-*`.
-- Replace `[YOUR BIO]` in `src/pages/about.astro`.
+- Replace `[YOUR BIO]` in `src/pages/_about.astro` (parked, not routed; rename to `about.astro` and re-add the nav item in `Header.astro` to restore).
 - Confirm `SITE_URL` in `src/config.ts` (currently `https://gartholiver.io`, unconfirmed).
 - Set `SUBSCRIBE_ENABLED` and `SUBSCRIBE_FORM_ACTION` in `src/config.ts` when Buttondown is ready, and replace the placeholder copy in `src/components/SubscribeBand.astro`.

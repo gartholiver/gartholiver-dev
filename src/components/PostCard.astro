@@ -21,14 +21,14 @@ const { Content } = type === 'note' ? await render(post) : { Content: null };
 const clamped = type === 'note' && isLongNote(body);
 const preview = type === 'code' ? firstCodeLine(body) : null;
 ---
-<article class:list={['card', `card--${type}`, { 'card--featured': featured }]} data-type={type} data-post-id={post.id}>
+<article class:list={['card', 'lift', 'lift--card', `card--${type}`, { 'card--featured': featured }]} data-type={type} data-post-id={post.id}>
   <div class="card__meta">
     <TypePill type={type} />
     {type === 'note'
       ? <a class="card__link card__date" href={url}><time datetime={isoDate(date)}>{formatDate(date)}</time><span class="sr-only">: {title}</span></a>
       : <span class="card__date"><time datetime={isoDate(date)}>{formatDate(date)}</time> · {minutes} min read</span>}
   </div>
-  {type !== 'note' && <h2 class="card__title"><a class="card__link" href={url}>{title}</a></h2>}
+  {type !== 'note' && <h2 class="card__title"><a class="card__link lift__title" href={url}>{title}</a></h2>}
   {type !== 'note' && description && <p class="card__dek">{description}</p>}
   {preview && <pre class="card__code"><code>{preview.line.startsWith('$ ') ? <><span class="card__prompt">$</span>{preview.line.slice(1)}</> : preview.line}</code></pre>}
   {Content && <div class:list={['card__note', { 'is-clamped': clamped }]}><Content components={{ SideNote }} /></div>}
@@ -36,7 +36,11 @@ const preview = type === 'code' ? firstCodeLine(body) : null;
 </article>
 <style>
   .card { position: relative; flex: 1 1 420px; min-width: 0; padding: 28px; border: var(--line); border-radius: var(--r-card); background: var(--bg); }
-  .card--essay { background: var(--sea-tint); }
+  .card--essay { background: var(--sea-tint); --lift-color: var(--sea-deep); }
+  /* Essay previews: heading stays ink on hover; only the border and plate go green. */
+  .lift.lift--card.card--essay:is(:hover, :focus-visible, :has(:focus-visible)) .lift__title { color: var(--ink); }
+  /* Code previews: text and border stay ink on hover; the plate behind is ink too. */
+  .card--code { --lift-color: var(--ink); }
   .card--note { flex-basis: 320px; background: var(--purple-tint); }
   .card--featured { flex-basis: 100%; padding: 36px; }
   .card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; color: var(--muted); }
@@ -45,7 +49,6 @@ const preview = type === 'code' ? firstCodeLine(body) : null;
   .card--featured .card__title { font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; max-width: 22ch; }
   .card__link { color: var(--ink); text-decoration: none; }
   .card__link::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-card); }
-  .card:hover .card__title .card__link { color: var(--purple); }
   .card__link:focus-visible { outline: none; }
   .card__link:focus-visible::after { outline: 2px solid var(--purple); outline-offset: 2px; }
   .card__dek { margin-top: 10px; font-size: 17px; line-height: 1.6; color: var(--body-soft); max-width: 60ch; }
@@ -59,10 +62,6 @@ const preview = type === 'code' ? firstCodeLine(body) : null;
   .card__note :global(a:hover), .card__more:hover { color: var(--ink); }
   .card__note.is-clamped { max-height: calc(19px * 1.5 * 6); overflow: hidden;
     -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
-  .card__arrow { vertical-align: -3px; margin-left: 0.35em; }
-  .card__more { display: inline-block; margin-top: 12px; font-size: 15px; font-weight: 600; }
-  @media (prefers-reduced-motion: no-preference) {
-    .card { transition: transform 0.15s ease; }
-    .card:hover { transform: translateY(-2px); }
-  }
+  .card__arrow { flex: none; }
+  .card__more { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; margin-top: 12px; font-size: 15px; font-weight: 600; }
 </style>
