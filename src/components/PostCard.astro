@@ -1,4 +1,5 @@
 ---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
 import { render } from 'astro:content';
 import SideNote from './SideNote.astro';
 import TypePill from './TypePill.astro';
@@ -31,7 +32,7 @@ const preview = type === 'code' ? firstCodeLine(body) : null;
   {type !== 'note' && description && <p class="card__dek">{description}</p>}
   {preview && <pre class="card__code"><code>{preview.line.startsWith('$ ') ? <><span class="card__prompt">$</span>{preview.line.slice(1)}</> : preview.line}</code></pre>}
   {Content && <div class:list={['card__note', { 'is-clamped': clamped }]}><Content components={{ SideNote }} /></div>}
-  {clamped && <a class="card__more" href={url}>Read the note →</a>}
+  {clamped && <a class="card__more" href={url}>Read the note<ArrowRight class="card__arrow" size={16} stroke-width={1.5} aria-hidden="true" /></a>}
 </article>
 <style>
   .card { position: relative; flex: 1 1 420px; min-width: 0; padding: 28px; border: var(--line); border-radius: var(--r-card); background: var(--bg); }
@@ -58,6 +59,7 @@ const preview = type === 'code' ? firstCodeLine(body) : null;
   .card__note :global(a:hover), .card__more:hover { color: var(--ink); }
   .card__note.is-clamped { max-height: calc(19px * 1.5 * 6); overflow: hidden;
     -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+  .card__arrow { vertical-align: -3px; margin-left: 0.35em; }
   .card__more { display: inline-block; margin-top: 12px; font-size: 15px; font-weight: 600; }
   @media (prefers-reduced-motion: no-preference) {
     .card { transition: transform 0.15s ease; }

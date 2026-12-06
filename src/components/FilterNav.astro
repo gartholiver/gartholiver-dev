@@ -1,5 +1,6 @@
 ---
 import type { FilterKey } from '../lib/post-utils';
+import { TYPE_ICONS } from '../lib/type-icons';
 
 interface Props {
   active: FilterKey;
@@ -14,11 +15,15 @@ const filters: { key: FilterKey; label: string; href: string }[] = [
 ];
 ---
 <nav aria-label="Filter posts" class="filters">
-  {filters.map((f) => <a class="filter" href={f.href} aria-current={f.key === active ? (isFirstPage ? 'page' : 'true') : undefined}>{f.label}</a>)}
+  {filters.map((f) => {
+    const Icon = TYPE_ICONS[f.key];
+    return <a class="filter" href={f.href} aria-current={f.key === active ? (isFirstPage ? 'page' : 'true') : undefined}><Icon class="filter__icon" size={16} stroke-width={1.75} aria-hidden="true" />{f.label}</a>;
+  })}
 </nav>
 <style>
   .filters { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 28px; }
-  .filter { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border: var(--line); border-radius: var(--r-pill); background: var(--bg); color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none; }
+  .filter { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px 10px 16px; border: var(--line); border-radius: var(--r-pill); background: var(--bg); color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none; }
+  .filter__icon { flex: none; }
   .filter:hover { color: var(--purple); }
   .filter[aria-current] { background: var(--ink); color: var(--bg); }
 </style>
