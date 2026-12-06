@@ -1,15 +1,18 @@
 ---
 import type { PostType } from '../lib/post-schema';
 import { TYPE_LABELS } from '../lib/post-utils';
+import { TYPE_ICONS } from '../lib/type-icons';
 
 interface Props {
   type: PostType;
 }
 const { type } = Astro.props;
+const Icon = TYPE_ICONS[type];
 ---
-<span class={`pill pill--${type}`}>{TYPE_LABELS[type]}</span>
+<span class={`pill pill--${type}`}><Icon class="pill__icon" size={14} stroke-width={2} aria-hidden="true" />{TYPE_LABELS[type]}</span>
 <style>
-  .pill { display: inline-flex; align-items: center; padding: 4px 12px; border: var(--line); border-radius: var(--r-pill); font-size: 13px; font-weight: 600; line-height: 1.2; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 10px; border: var(--line); border-radius: var(--r-pill); font-size: 13px; font-weight: 600; line-height: 1.2; }
+  .pill__icon { flex: none; }
   .pill--essay { background: var(--sea); color: var(--ink); }
   .pill--note { background: var(--purple); color: var(--bg); }
   .pill--code { background: var(--ink); color: var(--bg); }

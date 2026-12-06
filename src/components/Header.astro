@@ -2,6 +2,8 @@
 interface Props {
   variant?: 'site' | 'post';
 }
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import Rss from '@lucide/astro/icons/rss';
 import { SUBSCRIBE_ENABLED } from '../config';
 
 const { variant = 'site' } = Astro.props;
@@ -17,10 +19,10 @@ const items = [
 <header class="site-header container">
   <a class="logo" href="/"><span class="logo__dot" aria-hidden="true"></span>garth oliver</a>
   {variant === 'post'
-    ? <a class="back" href="/"><span class="back__arrow" aria-hidden="true">←</span>Everything</a>
+    ? <a class="back" href="/"><ArrowLeft class="icon back__arrow" size={18} stroke-width={1.5} aria-hidden="true" />Everything</a>
     : <nav aria-label="Main">
         <ul class="nav">
-          {items.map((i) => <li><a href={i.href} class:list={['nav__link', { 'is-active': i.active }]} aria-current={i.current ? 'page' : undefined}>{i.label}</a></li>)}
+          {items.map((i) => <li><a href={i.href} class:list={['nav__link', { 'is-active': i.active }]} aria-current={i.current ? 'page' : undefined}>{i.label === 'RSS' && <Rss class="icon nav__icon" size={16} stroke-width={1.5} aria-hidden="true" />}{i.label}</a></li>)}
         </ul>
       </nav>}
 </header>
@@ -31,6 +33,8 @@ const items = [
   .nav { display: flex; flex-wrap: wrap; gap: 0 24px; list-style: none; padding: 0; margin: 0; }
   .nav__link, .back { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: var(--muted); text-decoration: none; }
   .nav__link.is-active { color: var(--ink); }
-  .back__arrow { margin-right: 0.35em; }
+  .icon { flex: none; }
+  .back__arrow { margin-right: 0.4em; }
+  .nav__icon { margin-right: 0.4em; }
   .nav__link:hover, .back:hover, .logo:hover { color: var(--purple); }
 </style>
